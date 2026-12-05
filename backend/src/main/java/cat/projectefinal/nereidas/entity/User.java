@@ -5,23 +5,43 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name ="users")
 @Getter
-@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Setter
     private UUID id;
 
+    @Column(nullable = false, unique = true, length = 20)
+    @Setter
+    private String userName;
 
-    private String name;
-
+    @Column(nullable = false,unique = true, length = 200)
+    @Setter
     private String email;
+
+    @Column(nullable = false)
+    @Setter
+    private String passwordHash;
+
+    @Enumerated(EnumType.STRING)
+    @Setter
+    @Column (nullable = false, length=10)
+    private Role role;
+
+    @Column(nullable = false,updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate(){
+        this.createdAt = LocalDateTime.now();
+    }
 }
