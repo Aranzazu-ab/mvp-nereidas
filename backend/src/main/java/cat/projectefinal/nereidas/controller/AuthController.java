@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -25,16 +27,27 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register (@RequestBody @Valid RegisterRequest registerRequest) throws Exception{
-        AuthResponse authResponse = authService.register(registerRequest);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(authResponse);
+    public ResponseEntity<?> register (@RequestBody @Valid RegisterRequest registerRequest) throws Exception{
+        try {
+            AuthResponse authResponse = authService.register(registerRequest);
+            return ResponseEntity.status(HttpStatus.CREATED).body(authResponse);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", e.getMessage()));
+        }
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login (@RequestBody @Valid LoginRequest loginRequest) throws Exception{
-        AuthResponse authResponse = authService.login(loginRequest);
+    public ResponseEntity<?> login (@RequestBody @Valid LoginRequest loginRequest) throws Exception{
+        try{
+            AuthResponse authResponse = authService.login(loginRequest);
+            return ResponseEntity.ok(authResponse);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Invalid credentials"));
+        }
 
-        return ResponseEntity.ok(authResponse);
+
+
     }
 }
