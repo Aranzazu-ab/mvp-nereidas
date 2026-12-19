@@ -3,9 +3,9 @@ package cat.projectefinal.nereidas.controller;
 import cat.projectefinal.nereidas.dto.register.LoginRequest;
 import cat.projectefinal.nereidas.dto.register.RegisterRequest;
 import cat.projectefinal.nereidas.dto.response.AuthResponse;
-import cat.projectefinal.nereidas.entity.AppUser;
-import cat.projectefinal.nereidas.security.JwtService;
 import cat.projectefinal.nereidas.service.AuthService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +18,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Authentication", description = "Endpoints for user registration and login")
 public class AuthController {
 
     private final AuthService authService;
@@ -26,6 +27,7 @@ public class AuthController {
         this.authService = authService;
     }
 
+    @Operation(summary = "Register a new user", description = "Creates a new user with role DIVER and returns a JWT token")
     @PostMapping("/register")
     public ResponseEntity<?> register (@RequestBody @Valid RegisterRequest registerRequest) throws Exception{
         try {
@@ -37,6 +39,7 @@ public class AuthController {
         }
     }
 
+    @Operation(summary = "User login", description = "Authenticates the user and returns a JWT token")
     @PostMapping("/login")
     public ResponseEntity<?> login (@RequestBody @Valid LoginRequest loginRequest) throws Exception{
         try{
