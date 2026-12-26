@@ -7,6 +7,8 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -58,6 +60,9 @@ public class Sighting {
 
     @Column (name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "sighting", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AiSuggestion> suggestions = new ArrayList<>();
 
     public Sighting(AppUser appUser, String photoUrl, String location, LocalDate sightingDate, SightingStatus status) {
         this.appUser = appUser;

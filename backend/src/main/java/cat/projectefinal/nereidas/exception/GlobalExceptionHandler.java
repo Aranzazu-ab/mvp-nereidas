@@ -25,8 +25,8 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.UNAUTHORIZED, "User not found", ex.getMessage());
     }
 
-    @ExceptionHandler(IllegalAccessException.class)
-    public ResponseEntity<Map<String,Object>> handleIllegalAccessException(IllegalAccessException ex) {
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String,Object>> handleIllegalArgumentException(IllegalAccessException ex) {
         return buildResponse(HttpStatus.CONFLICT, "Conflict", ex.getMessage());
     }
 

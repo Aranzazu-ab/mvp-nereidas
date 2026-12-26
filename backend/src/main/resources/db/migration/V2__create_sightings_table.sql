@@ -16,4 +16,4 @@ CREATE TABLE sightings
 
 CREATE INDEX idx_sightings_user_id ON sightings(user_id);
 CREATE INDEX idx_sightings_status ON sightings(status);
-CREATE INDEX idx_sightings_sighting_date ON sightings(sighting_date);
+CREATE INDEX     idx_sightings_sighting_date ON sightings(sighting_date);
